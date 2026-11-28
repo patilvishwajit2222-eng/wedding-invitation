@@ -4,398 +4,366 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>A Wedding Invitation</title>
+  <meta name="theme-color" content="#3b101d">
+  <title>Sagnika & Pruthviraj | Wedding Invitation</title>
+
   <link rel="stylesheet" href="style.css">
+
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Great+Vibes&family=Playfair+Display:wght@400;500;600&display=swap" rel="stylesheet">
 </head>
+
 <body>
 
-  <!-- PETALS -->
   <div id="petals"></div>
 
-  <!-- MUSIC -->
-  <button class="music-btn" id="musicBtn">♫ Music</button>
+  <div class="top-controls">
+    <button id="musicBtn">♫ Music</button>
+  </div>
 
-  <audio id="bgMusic" loop>
-    <source src="assets/music.mp3" type="audio/mpeg">
-  </audio>
-
-  <!-- NAVIGATION INDICATOR -->
   <div class="progress" id="progress"></div>
 
-  <!-- NAVIGATION HINT -->
   <div class="navigation-hint" id="navigationHint">
-    TAP RIGHT TO CONTINUE
+    TOUCH THE ENVELOPE
   </div>
 
   <!-- SCENE 1: ENVELOPE -->
   <section class="scene active" id="scene1">
+    <div class="scene-content envelope-content">
 
-    <div class="mandala">❀</div>
+      <p class="top-label">With the blessings of our families</p>
 
-    <div class="envelope-wrapper" id="envelope">
-      <div class="envelope">
+      <div id="envelope" class="envelope-wrapper">
+        <div class="envelope">
+          <div class="envelope-back"></div>
 
-        <div class="envelope-back"></div>
+          <div class="letter">
+            <span class="letter-flower">❀</span>
+            <p>A Celebration of Love</p>
+            <h2>Sagnika<br>&<br>Pruthviraj</h2>
+            <span>27 December 2026</span>
+          </div>
 
-        <div class="letter">
-          <span class="letter-small">A Celebration of Love</span>
-          <h2>You're Invited</h2>
-          <span class="letter-flower">❀</span>
+          <div class="envelope-flap"></div>
+          <div class="envelope-front"></div>
+
+          <div class="envelope-seal">ॐ</div>
         </div>
-
-        <div class="envelope-flap"></div>
-        <div class="envelope-front"></div>
-        <div class="seal">ॐ</div>
-
       </div>
-    </div>
 
-    <div class="opening-text">
-      <p>With love, blessings & joy</p>
-      <h1>A Wedding Invitation</h1>
-      <span class="tap-text">✦ Touch the envelope to open ✦</span>
-    </div>
+      <h1 class="opening-title">Wedding Invitation</h1>
+      <p class="opening-subtitle">Tap the envelope to open</p>
 
+    </div>
   </section>
 
   <!-- SCENE 2: GANESH VANDANA -->
   <section class="scene" id="scene2">
+    <div class="scene-content spiritual-content">
 
-    <div class="ornament top-ornament">❧ ❀ ❧</div>
+      <div class="ornament">❀</div>
 
-    <div class="content-box">
+      <div class="ganesh-symbol">ॐ श्री गणेशाय नमः</div>
 
-      <div class="ganesha">ॐ</div>
+      <h1 class="script-title">Ganesh Vandana</h1>
 
-      <div class="ganesha-art">
-        ॥ श्री गणेशाय नमः ॥
-      </div>
-
-      <h2 class="gold-title">With the blessings of</h2>
-
-      <h1 class="ganesh-title">Lord Ganesha</h1>
-
-      <p class="sanskrit">
-        वक्रतुंड महाकाय सूर्यकोटि समप्रभ ।
+      <p class="shlok">
+        वक्रतुण्ड महाकाय सूर्यकोटि समप्रभः ।<br>
         निर्विघ्नं कुरु मे देव सर्वकार्येषु सर्वदा ॥
       </p>
 
-      <p class="subtext">
-        May this auspicious occasion be blessed with love and happiness.
+      <p class="spiritual-message">
+        With the blessings of Lord Ganesha,<br>
+        we begin this beautiful celebration.
       </p>
 
+      <div class="ornament">❀</div>
     </div>
-
-    <div class="ornament bottom-ornament">❧ ❀ ❧</div>
-
   </section>
 
   <!-- SCENE 3: FAMILY INVITATION -->
   <section class="scene" id="scene3">
+    <div class="scene-content invitation-content">
 
-    <div class="content-box invitation-box">
+      <p class="top-label">॥ श्री गणेश प्रसन्न ॥</p>
 
-      <span class="small-heading">
-        Together with their families
-      </span>
+      <h1 class="script-title">Wedding Invitation</h1>
 
-      <div class="divider-flower">❀</div>
+      <div class="ornament">❀</div>
 
-      <h1 class="invitation-heading">
-        Cordially Invite You
-      </h1>
-
-      <p class="invitation-paragraph">
-        To join us in celebrating a beautiful beginning,
-        the union of two hearts and two families,
-        and the joy of a lifetime of togetherness.
+      <p class="invitation-text">
+        With immense joy and the blessings of our elders,
+        we invite you to celebrate the wedding of
       </p>
 
-      <div class="divider-flower">✦ ❀ ✦</div>
+      <h2 class="names-small">
+        Sagnika <span>&</span> Pruthviraj
+      </h2>
 
-      <p class="subtext">
-        Your presence and blessings mean the world to us.
+      <p class="invitation-text">
+        Your presence, blessings and love will make
+        this auspicious occasion truly special.
       </p>
 
-    </div>
-
-  </section>
-
-  <!-- SCENE 4: BRIDE & GROOM -->
-  <section class="scene" id="scene4">
-
-    <div class="couple-intro">
-
-      <span class="small-heading">Introducing the couple</span>
-
-      <h1 class="section-title">
-        Two Hearts, One Journey
-      </h1>
-
-      <div class="couple-presentation">
-
-        <!-- BRIDE -->
-        <div class="person bride-person">
-
-          <div class="portrait-frame">
-            <img src="assets/bride.jpg"
-                 alt="Bride"
-                 onerror="this.style.display='none';this.parentElement.classList.add('portrait-placeholder')">
-          </div>
-
-          <span class="person-label">The Bride</span>
-
-          <h2 id="introBrideName">
-            Bride's Name
-          </h2>
-
-        </div>
-
-        <div class="couple-heart">♥</div>
-
-        <!-- GROOM -->
-        <div class="person groom-person">
-
-          <div class="portrait-frame">
-            <img src="assets/groom.jpg"
-                 alt="Groom"
-                 onerror="this.style.display='none';this.parentElement.classList.add('portrait-placeholder')">
-          </div>
-
-          <span class="person-label">The Groom</span>
-
-          <h2 id="introGroomName">
-            Groom's Name
-          </h2>
-
-        </div>
-
+      <div class="family-box">
+        <p>With love and blessings from both families</p>
+        <p class="marathi-line">आपले नम्र</p>
       </div>
 
-      <p class="subtext">
-        Together, they begin their forever.
-      </p>
-
     </div>
-
   </section>
 
-  <!-- SCENE 5: COUPLE PHOTO STORY -->
-  <section class="scene" id="scene5">
+  <!-- SCENE 4: BRIDE -->
+  <section class="scene portrait-scene" id="scene4">
 
-    <div class="photo-scene">
+    <div class="portrait-bg">
+      <img src="assets/bride.jpg" alt="">
+    </div>
 
-      <span class="small-heading">Made for each other</span>
+    <div class="portrait-overlay"></div>
 
-      <h1 class="section-title">
-        A Story of Love
-      </h1>
+    <div class="individual-intro">
 
-      <div class="photo-gallery">
+      <div class="intro-text">
+        <span class="small-heading">Introducing</span>
 
-        <div class="photo-card photo1">
-          <img src="assets/couple1.jpg"
-               alt="Couple photograph"
-               onerror="this.style.display='none';this.parentElement.classList.add('photo-placeholder')">
-          <span>♥</span>
-        </div>
+        <h1 class="individual-title">The Bride</h1>
 
-        <div class="photo-card photo2">
-          <img src="assets/couple2.jpg"
-               alt="Couple photograph"
-               onerror="this.style.display='none';this.parentElement.classList.add('photo-placeholder')">
-          <span>♥</span>
-        </div>
+        <div class="divider-flower">❀</div>
 
-        <div class="photo-card photo3">
-          <img src="assets/couple3.jpg"
-               alt="Couple photograph"
-               onerror="this.style.display='none';this.parentElement.classList.add('photo-placeholder')">
-          <span>♥</span>
-        </div>
+        <h2 class="individual-name" id="introBrideName">
+          Sagnika
+        </h2>
 
+        <p class="individual-message">
+          A beautiful soul, beginning a beautiful new chapter.
+        </p>
       </div>
 
-      <p class="subtext">
-        A new chapter begins...
-      </p>
+      <div class="intro-photo">
+        <img src="assets/bride.jpg" alt="Bride">
+      </div>
 
     </div>
-
   </section>
 
-  <!-- SCENE 6: WEDDING DATE -->
+  <!-- SCENE 5: GROOM -->
+  <section class="scene portrait-scene" id="scene5">
+
+    <div class="portrait-bg">
+      <img src="assets/groom.jpg" alt="">
+    </div>
+
+    <div class="portrait-overlay"></div>
+
+    <div class="individual-intro">
+
+      <div class="intro-text">
+        <span class="small-heading">Introducing</span>
+
+        <h1 class="individual-title">The Groom</h1>
+
+        <div class="divider-flower">❀</div>
+
+        <h2 class="individual-name" id="introGroomName">
+          Pruthviraj
+        </h2>
+
+        <p class="individual-message">
+          A new journey, a new promise, a lifetime of love.
+        </p>
+      </div>
+
+      <div class="intro-photo">
+        <img src="assets/groom.jpg" alt="Groom">
+      </div>
+
+    </div>
+  </section>
+
+  <!-- SCENE 6: COUPLE -->
   <section class="scene" id="scene6">
+    <div class="scene-content gallery-content">
 
-    <div class="date-card">
+      <p class="top-label">Together begins forever</p>
 
-      <span class="small-heading">Save the date</span>
+      <h1 class="script-title">The Beautiful Couple</h1>
 
-      <div class="divider-flower">❀</div>
+      <div class="ornament">❀</div>
 
-      <h1 class="date-heading">
-        Wedding Day
-      </h1>
+      <div class="gallery">
 
-      <div class="date-number" id="weddingDateDisplay">
-        00 · 00 · 0000
+        <div class="gallery-card">
+          <img src="assets/couple1.jpg" alt="Couple" onerror="this.style.display='none'">
+        </div>
+
+        <div class="gallery-card">
+          <img src="assets/couple2.jpg" alt="Couple" onerror="this.style.display='none'">
+        </div>
+
+        <div class="gallery-card">
+          <img src="assets/couple3.jpg" alt="Couple" onerror="this.style.display='none'">
+        </div>
+
       </div>
 
-      <p id="weddingDayDisplay" class="gold-text">
-        Day
-      </p>
+      <h2 class="names-small">Sagnika & Pruthviraj</h2>
 
-      <div class="divider-flower">✦ ❀ ✦</div>
+    </div>
+  </section>
 
-      <p class="time-text" id="weddingTimeDisplay">
-        At 00:00 PM
-      </p>
+  <!-- SCENE 7: DATE -->
+  <section class="scene" id="scene7">
+    <div class="scene-content date-content">
+
+      <p class="top-label">Save the date</p>
+
+      <div class="ornament">❀</div>
+
+      <h1 class="script-title">The Wedding Day</h1>
+
+      <div class="date-card">
+
+        <p class="wedding-day" id="weddingDayDisplay">
+          Sunday
+        </p>
+
+        <h2 class="big-date">27</h2>
+
+        <p class="month-year">DECEMBER 2026</p>
+
+        <div class="ornament">❀</div>
+
+        <p id="weddingDateDisplay"></p>
+
+        <p id="weddingTimeDisplay"></p>
+
+      </div>
 
       <div id="countdown" class="countdown"></div>
 
     </div>
-
   </section>
 
-  <!-- SCENE 7: WEDDING EVENTS -->
-  <section class="scene" id="scene7">
+  <!-- SCENE 8: CEREMONIES -->
+  <section class="scene" id="scene8">
+    <div class="scene-content event-content">
 
-    <div class="events-container">
+      <p class="top-label">Join us for the celebration</p>
 
-      <span class="small-heading">The festivities</span>
+      <h1 class="script-title">Wedding Ceremonies</h1>
 
-      <h1 class="section-title">
-        Wedding Celebrations
-      </h1>
+      <div class="ornament">❀</div>
 
       <div class="event-card">
 
-        <div class="event-icon">🌼</div>
+        <div class="event-symbol">✿</div>
 
         <h2>Haldi Ceremony</h2>
 
-        <p id="haldiDate">
-          Date to be announced
-        </p>
+        <p class="event-date" id="haldiDate"></p>
 
-        <p id="haldiTime">
-          Time to be announced
+        <p class="event-time" id="haldiTime"></p>
+
+        <p class="event-description">
+          Join us for a joyful celebration filled with
+          turmeric, laughter, blessings and beautiful traditions.
         </p>
 
       </div>
 
-      <div class="event-card">
+      <div class="event-card wedding-event">
 
-        <div class="event-icon">♥</div>
+        <div class="event-symbol">♥</div>
 
         <h2>Wedding Ceremony</h2>
 
-        <p id="eventWeddingDate">
-          Wedding Date
-        </p>
+        <p class="event-date" id="eventWeddingDate"></p>
 
-        <p id="eventWeddingTime">
-          Wedding Time
-        </p>
+        <p class="event-time" id="eventWeddingTime"></p>
 
-      </div>
-
-      <div class="event-card">
-
-        <div class="event-icon">✨</div>
-
-        <h2>Reception</h2>
-
-        <p id="receptionDate">
-          Date to be announced
-        </p>
-
-        <p id="receptionTime">
-          Time to be announced
+        <p class="event-description">
+          With the blessings of our families,
+          witness the beginning of our forever.
         </p>
 
       </div>
 
     </div>
-
   </section>
 
-  <!-- SCENE 8: VENUE -->
-  <section class="scene" id="scene8">
-
-    <div class="venue-container">
-
-      <span class="small-heading">
-        We await your presence
-      </span>
-
-      <h1 class="section-title">
-        The Venue
-      </h1>
-
-      <div class="venue-icon">📍</div>
-
-      <h2 id="venueName">
-        Wedding Venue
-      </h2>
-
-      <p id="venueAddress">
-        Venue Address
-      </p>
-
-      <div class="map-container">
-
-        <iframe id="mapFrame"
-          src="https://maps.google.com/maps?q=India&t=&z=13&ie=UTF8&iwloc=&output=embed"
-          loading="lazy"
-          title="Wedding venue map">
-        </iframe>
-
-      </div>
-
-      <a id="mapLink"
-         href="https://maps.google.com/"
-         target="_blank"
-         rel="noopener"
-         class="map-button">
-
-        Open in Google Maps ↗
-
-      </a>
-
-    </div>
-
-  </section>
-
-  <!-- SCENE 9: FINAL -->
+  <!-- SCENE 9: VENUE -->
   <section class="scene" id="scene9">
+    <div class="scene-content venue-content">
 
-    <div class="final-content">
+      <p class="top-label">We look forward to welcoming you</p>
 
-      <div class="final-flower">❀</div>
+      <h1 class="script-title">Wedding Venue</h1>
 
-      <h1>
-        We Can't Wait<br>
-        to Celebrate With You!
-      </h1>
+      <div class="ornament">❀</div>
 
-      <p>With love,</p>
+      <div class="venue-card">
 
-      <h2 id="finalNames">
-        Bride & Groom
-      </h2>
+        <div class="venue-icon">⌖</div>
 
-      <div class="divider-flower">✦ ❀ ✦</div>
+        <h2 id="venueName"></h2>
 
-      <p class="subtext">
-        Your presence will make our day even more special.
-      </p>
+        <p id="venueAddress"></p>
 
-      <div class="final-flower">♥</div>
+        <div class="map-container">
+          <iframe
+            id="mapFrame"
+            loading="lazy"
+            allowfullscreen
+            referrerpolicy="no-referrer-when-downgrade"
+            title="Wedding venue map">
+          </iframe>
+        </div>
+
+        <a id="mapLink" href="#" target="_blank" rel="noopener">
+          <span class="map-button">Open Location in Google Maps ↗</span>
+        </a>
+
+      </div>
 
     </div>
-
   </section>
+
+  <!-- SCENE 10: CLOSING -->
+  <section class="scene" id="scene10">
+    <div class="scene-content closing-content">
+
+      <div class="ornament">❀</div>
+
+      <p class="top-label">With love and blessings</p>
+
+      <h1 class="script-title">Together Forever</h1>
+
+      <h2 class="final-names" id="finalNames">
+        Sagnika & Pruthviraj
+      </h2>
+
+      <p class="closing-message">
+        Your presence and blessings are the most precious
+        gifts we could receive.
+      </p>
+
+      <p class="closing-message">
+        We look forward to celebrating this beautiful
+        beginning with you.
+      </p>
+
+      <div class="ornament">❀</div>
+
+      <p class="final-date">27 December 2026</p>
+
+      <p class="final-heart">♥</p>
+
+    </div>
+  </section>
+
+  <audio id="bgMusic" loop>
+    <source src="assets/music.mp3" type="audio/mpeg">
+  </audio>
 
   <script src="script.js"></script>
 
