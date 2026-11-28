@@ -1,44 +1,41 @@
 
-/* =========================================
-   WEDDING INVITATION SETTINGS
-========================================= */
+/* ==========================================
+   WEDDING INFORMATION
+========================================== */
 
 const wedding = {
-  bride: "Bride's Name",
-  groom: "Groom's Name",
+  bride: "Sagnika",
+  groom: "Pruthviraj",
 
-  weddingDate: "2027-02-14",
-  weddingTime: "4:00 PM",
+  weddingDate: "2026-12-27",
+  weddingTime: "6:48 PM",
 
-  haldiDate: "13 February 2027",
-  haldiTime: "10:00 AM",
+  haldiDate: "Sunday, 27 December 2026",
+  haldiTime: "2:00 PM – 3:30 PM",
 
-  receptionDate: "14 February 2027",
-  receptionTime: "7:00 PM",
+  venue: "वराचे घरी (घुमट मळा)",
+  address: "Kapil, Taluka Karad, District Satara, Maharashtra, India",
 
-  venue: "Your Wedding Venue",
-  address: "Your Venue Address, Maharashtra, India",
-
-  mapSearch: "Your Wedding Venue, Maharashtra, India"
+  mapSearch: "Ghumat Mala, Kapil, Karad, Satara, Maharashtra, India"
 };
 
-/* =========================================
-   SCENE CONTROL
-========================================= */
+/* ==========================================
+   SCENE MANAGEMENT
+========================================== */
 
-const scenes = [...document.querySelectorAll(".scene")];
+const scenes = Array.from(document.querySelectorAll(".scene"));
 
 let currentScene = 0;
 let started = false;
 let changingScene = false;
 
-const envelope = document.getElementById("envelope");
-const progress = document.getElementById("progress");
-const hint = document.getElementById("navigationHint");
+const envelope = document.querySelector("#envelope");
+const progress = document.querySelector("#progress");
+const hint = document.querySelector("#navigationHint");
 
-/* =========================================
-   CREATE PROGRESS INDICATOR
-========================================= */
+/* ==========================================
+   PROGRESS BAR
+========================================== */
 
 scenes.forEach((scene, index) => {
   const segment = document.createElement("div");
@@ -55,9 +52,9 @@ function updateProgress() {
   });
 }
 
-/* =========================================
-   DISPLAY SCENE
-========================================= */
+/* ==========================================
+   SCENE DISPLAY
+========================================== */
 
 function showScene(index) {
   if (index < 0 || index >= scenes.length) return;
@@ -68,14 +65,12 @@ function showScene(index) {
 
   currentScene = index;
 
-  scenes[index].scrollTop = 0;
-
   updateProgress();
   updateHint();
 }
 
 function updateHint() {
-  if (currentScene === 0) {
+  if (!started) {
     hint.textContent = "TOUCH THE ENVELOPE";
   } else if (currentScene === scenes.length - 1) {
     hint.textContent = "TAP LEFT TO GO BACK";
@@ -84,11 +79,9 @@ function updateHint() {
   }
 }
 
-/* =========================================
-   MANUAL NAVIGATION
-   RIGHT = NEXT
-   LEFT = PREVIOUS
-========================================= */
+/* ==========================================
+   NEXT & PREVIOUS
+========================================== */
 
 function goNext() {
   if (!started || changingScene) return;
@@ -100,7 +93,7 @@ function goNext() {
 
     setTimeout(() => {
       changingScene = false;
-    }, 700);
+    }, 650);
   }
 }
 
@@ -114,13 +107,13 @@ function goBack() {
 
     setTimeout(() => {
       changingScene = false;
-    }, 700);
+    }, 650);
   }
 }
 
-/* =========================================
-   TOUCH ZONES
-========================================= */
+/* ==========================================
+   TOUCH NAVIGATION ZONES
+========================================== */
 
 const leftZone = document.createElement("div");
 const rightZone = document.createElement("div");
@@ -134,9 +127,9 @@ document.body.appendChild(rightZone);
 leftZone.addEventListener("click", goBack);
 rightZone.addEventListener("click", goNext);
 
-/* =========================================
-   OPEN ENVELOPE
-========================================= */
+/* ==========================================
+   ENVELOPE
+========================================== */
 
 envelope.addEventListener("click", () => {
   if (started) return;
@@ -145,7 +138,6 @@ envelope.addEventListener("click", () => {
 
   envelope.querySelector(".envelope").classList.add("open");
 
-  // Start music only if the user has enabled it
   if (musicEnabled) {
     music.play().catch(() => {});
   }
@@ -155,16 +147,14 @@ envelope.addEventListener("click", () => {
   }, 1400);
 });
 
-/* =========================================
-   SWIPE NAVIGATION
-========================================= */
+/* ==========================================
+   SWIPE
+========================================== */
 
 let touchStartX = 0;
 let touchStartY = 0;
 
 document.addEventListener("touchstart", (event) => {
-  if (!started) return;
-
   touchStartX = event.changedTouches[0].clientX;
   touchStartY = event.changedTouches[0].clientY;
 }, { passive: true });
@@ -178,41 +168,31 @@ document.addEventListener("touchend", (event) => {
   const deltaX = touchEndX - touchStartX;
   const deltaY = touchEndY - touchStartY;
 
-  // Ignore primarily vertical swipes
-  if (Math.abs(deltaX) < 70 || Math.abs(deltaX) < Math.abs(deltaY)) {
-    return;
-  }
+  if (Math.abs(deltaX) < 70) return;
 
-  // Swipe left = forward
+  if (Math.abs(deltaX) < Math.abs(deltaY)) return;
+
   if (deltaX < 0) {
     goNext();
-  }
-
-  // Swipe right = backward
-  if (deltaX > 0) {
+  } else {
     goBack();
   }
 }, { passive: true });
 
-/* =========================================
-   DESKTOP KEYBOARD SUPPORT
-========================================= */
+/* ==========================================
+   KEYBOARD
+========================================== */
 
 document.addEventListener("keydown", (event) => {
   if (!started) return;
 
-  if (event.key === "ArrowRight") {
-    goNext();
-  }
-
-  if (event.key === "ArrowLeft") {
-    goBack();
-  }
+  if (event.key === "ArrowRight") goNext();
+  if (event.key === "ArrowLeft") goBack();
 });
 
-/* =========================================
+/* ==========================================
    MUSIC
-========================================= */
+========================================== */
 
 const music = document.getElementById("bgMusic");
 const musicBtn = document.getElementById("musicBtn");
@@ -229,7 +209,7 @@ musicBtn.addEventListener("click", async () => {
     } catch (error) {
       musicEnabled = false;
       musicBtn.textContent = "♫ Music";
-      alert("Please add your music file as assets/music.mp3");
+      alert("Please add assets/music.mp3");
     }
   } else {
     music.pause();
@@ -237,9 +217,9 @@ musicBtn.addEventListener("click", async () => {
   }
 });
 
-/* =========================================
-   BRIDE & GROOM
-========================================= */
+/* ==========================================
+   NAMES
+========================================== */
 
 document.getElementById("introBrideName").textContent = wedding.bride;
 document.getElementById("introGroomName").textContent = wedding.groom;
@@ -247,56 +227,60 @@ document.getElementById("introGroomName").textContent = wedding.groom;
 document.getElementById("finalNames").textContent =
   wedding.bride + " & " + wedding.groom;
 
-/* =========================================
-   DATE
-========================================= */
+/* ==========================================
+   WEDDING DATE
+========================================== */
 
 const weddingDateObj = new Date(
   wedding.weddingDate + "T00:00:00"
 );
 
-const dateDisplay = weddingDateObj.toLocaleDateString("en-IN", {
-  day: "2-digit",
-  month: "long",
-  year: "numeric"
-});
+document.getElementById("weddingDateDisplay").textContent =
+  weddingDateObj.toLocaleDateString("en-IN", {
+    day: "2-digit",
+    month: "long",
+    year: "numeric"
+  });
 
-const dayDisplay = weddingDateObj.toLocaleDateString("en-IN", {
-  weekday: "long"
-});
-
-document.getElementById("weddingDateDisplay").textContent = dateDisplay;
-
-document.getElementById("weddingDayDisplay").textContent = dayDisplay;
+document.getElementById("weddingDayDisplay").textContent =
+  weddingDateObj.toLocaleDateString("en-IN", {
+    weekday: "long"
+  });
 
 document.getElementById("weddingTimeDisplay").textContent =
-  "At " + wedding.weddingTime;
+  "Wedding Muhurta: " + wedding.weddingTime;
 
-/* =========================================
-   EVENTS
-========================================= */
+/* ==========================================
+   HALDI
+========================================== */
 
-document.getElementById("haldiDate").textContent = wedding.haldiDate;
-document.getElementById("haldiTime").textContent = wedding.haldiTime;
+document.getElementById("haldiDate").textContent =
+  wedding.haldiDate;
 
-document.getElementById("eventWeddingDate").textContent = dateDisplay;
+document.getElementById("haldiTime").textContent =
+  wedding.haldiTime;
+
+/* ==========================================
+   WEDDING EVENT
+========================================== */
+
+document.getElementById("eventWeddingDate").textContent =
+  wedding.weddingDate === "2026-12-27"
+    ? "Sunday, 27 December 2026"
+    : wedding.weddingDate;
 
 document.getElementById("eventWeddingTime").textContent =
-  wedding.weddingTime;
+  "Muhurta: " + wedding.weddingTime;
 
-document.getElementById("receptionDate").textContent =
-  wedding.receptionDate;
-
-document.getElementById("receptionTime").textContent =
-  wedding.receptionTime;
-
-/* =========================================
+/* ==========================================
    VENUE
-========================================= */
+========================================== */
 
-document.getElementById("venueName").textContent = wedding.venue;
+document.getElementById("venueName").textContent =
+  wedding.venue;
 
-document.getElementById("venueAddress").textContent = wedding.address;
+document.getElementById("venueAddress").textContent =
+  wedding.address;
 
 const mapQuery = encodeURIComponent(wedding.mapSearch);
 
@@ -309,20 +293,22 @@ document.getElementById("mapLink").href =
   "https://www.google.com/maps/search/?api=1&query=" +
   mapQuery;
 
-/* =========================================
+/* ==========================================
    COUNTDOWN
-========================================= */
+========================================== */
 
 function updateCountdown() {
   const countdownElement = document.getElementById("countdown");
 
   const target = new Date(wedding.weddingDate + "T00:00:00");
+
   const now = new Date();
 
   const difference = target - now;
 
   if (difference <= 0) {
-    countdownElement.textContent = "The celebration has arrived! ♥";
+    countdownElement.textContent =
+      "The celebration has arrived! ♥";
     return;
   }
 
@@ -353,16 +339,16 @@ updateCountdown();
 
 setInterval(updateCountdown, 1000);
 
-/* =========================================
-   FALLING PETALS
-========================================= */
+/* ==========================================
+   PETALS
+========================================== */
 
 const petalsContainer = document.getElementById("petals");
 
 function createPetal() {
   const petal = document.createElement("div");
 
-  petal.classList.add("petal");
+  petal.className = "petal";
 
   const flowers = ["❀", "✿", "❁", "✦"];
 
@@ -386,9 +372,9 @@ function createPetal() {
 
 setInterval(createPetal, 700);
 
-/* =========================================
-   INITIALIZATION
-========================================= */
+/* ==========================================
+   INITIAL
+========================================== */
 
 showScene(0);
 updateProgress();
