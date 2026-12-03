@@ -483,8 +483,8 @@ a {
 }
 
 .gallery-card {
-  width: min(240px, 27vw);
-  height: 300px;
+  width:100%;
+  height: 100%;
   background: rgba(255,255,255,.1);
   border: 5px solid var(--cream);
   box-shadow: 0 15px 30px rgba(0,0,0,.3);
