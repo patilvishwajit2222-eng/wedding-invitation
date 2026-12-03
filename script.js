@@ -4,7 +4,7 @@
 ========================================== */
 
 const wedding = {
-  bride: "Sagnika",
+  bride: "Sanika",
   groom: "Pruthviraj",
 
   weddingDate: "2026-12-27",
