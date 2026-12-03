@@ -193,30 +193,34 @@ document.addEventListener("keydown", (event) => {
 /* ==========================================
    MUSIC
 ========================================== */
-
 const music = document.getElementById("bgMusic");
 const musicBtn = document.getElementById("musicBtn");
 
 let musicEnabled = false;
 
-musicBtn.addEventListener("click", async () => {
-  musicEnabled = !musicEnabled;
+// Start music when the visitor opens the invitation
+async function startMusic() {
+  try {
+    await music.play();
+    musicEnabled = true;
+    musicBtn.textContent = "♫ Music ON";
+  } catch (error) {
+    musicEnabled = false;
+    musicBtn.textContent = "♫ Music";
+    console.log("Browser requires user interaction to play music.");
+  }
+}
 
-  if (musicEnabled) {
-    try {
-      await music.play();
-      musicBtn.textContent = "♫ Music ON";
-    } catch (error) {
-      musicEnabled = false;
-      musicBtn.textContent = "♫ Music";
-      alert("Please add assets/music.mp3");
-    }
+// Music ON/OFF button
+musicBtn.addEventListener("click", async () => {
+  if (!musicEnabled) {
+    await startMusic();
   } else {
     music.pause();
+    musicEnabled = false;
     musicBtn.textContent = "♫ Music OFF";
   }
 });
-
 /* ==========================================
    NAMES
 ========================================== */
