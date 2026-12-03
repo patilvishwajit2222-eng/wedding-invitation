@@ -136,17 +136,15 @@ envelope.addEventListener("click", () => {
 
   started = true;
 
-  envelope.querySelector(".envelope").classList.add("open");
+  // Automatically start background music
+  startMusic();
 
-  if (musicEnabled) {
-    music.play().catch(() => {});
-  }
+  envelope.querySelector(".envelope").classList.add("open");
 
   setTimeout(() => {
     showScene(1);
   }, 1400);
 });
-
 /* ==========================================
    SWIPE
 ========================================== */
